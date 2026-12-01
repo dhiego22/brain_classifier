@@ -20,6 +20,10 @@ from sklearn.calibration import calibration_curve
 from sklearn.preprocessing import label_binarize
 from sklearn.model_selection import train_test_split
 
-# run train
-# run test
-# run explain
+from train import train
+from test import test
+from explain import explain
+
+train()
+test()
+explain()
