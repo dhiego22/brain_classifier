@@ -23,7 +23,7 @@ def test(model, labels):
         val_loader,
         device,
         num_classes=4,
-        class_names=['HC', 'PPTH', 'APTH', 'MIG']
+        class_names=['HC', 'PPTH', 'APTH', 'Migraine']
     
     )
     return val_loader
