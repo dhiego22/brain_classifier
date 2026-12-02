@@ -13,7 +13,7 @@ def explain(model, val_loader):
     # Target the last conv block before pooling to retain more spatial detail
     cam_extractor = GradCAM3D(model, target_layer=model.conv3)
     
-    class_names = ['HC', 'PPTH', 'APTH', 'MCM']
+    class_names = ['HC', 'PPTH', 'APTH', 'Migraine']
 
     directory = "/data/"
 
