@@ -44,12 +44,12 @@ class GradCAM3D:
         score.backward()
 
         # weights: GAP over spatial dims of gradients
-        grads = self.gradients            # [1, C, d, h, w]
-        acts  = self.activations          # [1, C, d, h, w]
-        weights = grads.mean(dim=(2, 3, 4), keepdim=True)  # [1, C, 1, 1, 1]
+        grads = self.gradients           
+        acts  = self.activations        
+        weights = grads.mean(dim=(2, 3, 4), keepdim=True) 
 
         # Weighted sum of activations
-        cam = (weights * acts).sum(dim=1, keepdim=True)    # [1, 1, d, h, w]
+        cam = (weights * acts).sum(dim=1, keepdim=True)   
         cam = F.relu(cam)
 
         # Normalize to [0,1]
@@ -61,8 +61,8 @@ class GradCAM3D:
             cam = torch.zeros_like(cam)
 
         # Upsample to input spatial size (D, H, W)
-        cam_up = F.interpolate(cam, size=x.shape[2:], mode='trilinear', align_corners=False)  # [1,1,D,H,W]
-        cam_up = cam_up.squeeze(0).squeeze(0).detach().cpu()  # [D,H,W]
+        cam_up = F.interpolate(cam, size=x.shape[2:], mode='trilinear', align_corners=False)  
+        cam_up = cam_up.squeeze(0).squeeze(0).detach().cpu() 
 
         return cam_up, class_idx, probs.detach().cpu()
         
