@@ -1,36 +1,55 @@
+import pandas as pd
+import collections
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+import torch.optim as optim
+from torch.utils.data import DataLoader
+import numpy as np
+import random
+
+from data_loaders import PairedMRIDataset
+from model import Simple3DCNN
+
+
 def train(
-    fold = pd.read_csv('labels.csv')
-    dic = fold.set_index('ID')['Class'].to_dict()
+    epochs = 2,
+    batch_size = 4,
+    lr = 1e-3,
+    num_classes = 4
+):
+
+    labels_file_name = "../uno_grad/fold_clean.csv"
+    data_directory = "/data/amciilab/dhiego/headache_dataset_2026/"
+
+    labels_file = pd.read_csv(labels_file_name)
+    dic = labels_file.set_index('ID')['Class'].to_dict()
     labels = collections.OrderedDict(sorted(dic.items()))
-    labels = {f"{k}_synthetic_7T.nii.gz": v for k, v in labels.items()}
+    labels = {f"{k}.nii.gz": v for k, v in labels.items()}
     for k, v in labels.items():
-        if  v == 'HC':
+        if v == 'HC_MIXED' or v == 'HC':
             labels[k] = 0
         elif v == 'PPTH':
             labels[k] = 1  
-        elif v == 'APTH':
+        elif v == 'PTH':
             labels[k] = 2
-        elif v == 'MIG':
+        elif v == 'MCM':
             labels[k] = 3
     
-    epochs = 100
-    batch_size = 4
-    lr = 1e-3
-    
+   
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    print('device')
     
-    set_seed(42)
-    
-    directory = '/where/data/is'
-    
-    train_ids = fold[fold['Split'].str.lower() == 'train']['ID'].tolist()
+    random.seed(42)
+    np.random.seed(42)
+    torch.manual_seed(42)
+    torch.cuda.manual_seed_all(42)
+      
+    train_ids = labels_file[labels_file['Split'].str.lower() == 'train']['ID'].tolist()
     train_ids = [f'{x}.nii.gz' for x in train_ids]
     
-    dataset = PairedMRIDataset(directory, labels, train_ids)
+    dataset = PairedMRIDataset(data_directory, labels, train_ids)
     loader = DataLoader(dataset, batch_size=batch_size, shuffle=True)
     
-    num_classes = 4
     model = Simple3DCNN(num_classes=num_classes).to(device)
     optimizer = torch.optim.Adam(model.parameters(), lr=lr)
     criterion = nn.CrossEntropyLoss().to(device)
@@ -52,14 +71,12 @@ def train(
             optimizer.zero_grad()
     
             # normal prediction
-            
             logits = model(x)
     
             cls_loss = criterion(logits, y)
     
             # consistency loss
             # brain-only image
-           
             x_brain = x * mask
     
             logits_brain = model(x_brain)
@@ -71,7 +88,6 @@ def train(
     
             # background loss
             # background-only image
-            
             x_bg = x * (1 - mask)
     
             logits_bg = model(x_bg)
@@ -88,7 +104,6 @@ def train(
             )
     
             # total loss
-            
             loss = (
                 cls_loss
                 + lambda_cons * consistency_loss
@@ -102,5 +117,6 @@ def train(
     
         avg_loss = total_loss / len(loader)
        
-    print(f"Epoch [{epoch+1}/{epochs}] Loss: {avg_loss:.4f}")
-)
+        print(f"Epoch [{epoch+1}/{epochs}] Loss: {avg_loss:.4f}")
+
+    return model, labels
