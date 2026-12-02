@@ -1,4 +1,4 @@
-class Simple3DCNN(nn.Module):
+class 3DCNN(nn.Module):
     def __init__(self, num_classes=4, p_conv=0.05, p_fc=0.1):
         super().__init__()
 
