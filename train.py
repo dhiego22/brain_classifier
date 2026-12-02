@@ -27,13 +27,13 @@ def train(
     labels = collections.OrderedDict(sorted(dic.items()))
     labels = {f"{k}.nii.gz": v for k, v in labels.items()}
     for k, v in labels.items():
-        if v == 'HC_MIXED' or v == 'HC':
+        if   v == 'HC':
             labels[k] = 0
         elif v == 'PPTH':
             labels[k] = 1  
-        elif v == 'PTH':
+        elif v == 'APTH':
             labels[k] = 2
-        elif v == 'MCM':
+        elif v == 'Migraine':
             labels[k] = 3
     
    
