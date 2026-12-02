@@ -19,8 +19,8 @@ def train(
     num_classes = 4
 ):
 
-    labels_file_name = "../uno_grad/fold_clean.csv"
-    data_directory = "/data/amciilab/dhiego/headache_dataset_2026/"
+    labels_file_name = ".csv"
+    data_directory = "/data/"
 
     labels_file = pd.read_csv(labels_file_name)
     dic = labels_file.set_index('ID')['Class'].to_dict()
