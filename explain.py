@@ -15,7 +15,7 @@ def explain(model, val_loader):
     
     class_names = ['HC', 'PPTH', 'APTH', 'MCM']
 
-    directory = "/data/amciilab/dhiego/headache_dataset_2026/"
+    directory = "/data/"
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     
