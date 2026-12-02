@@ -9,7 +9,7 @@ import numpy as np
 import random
 
 from data_loaders import PairedMRIDataset
-from model import Simple3DCNN
+from model import 3DCNN
 
 
 def train(
@@ -50,7 +50,7 @@ def train(
     dataset = PairedMRIDataset(data_directory, labels, train_ids)
     loader = DataLoader(dataset, batch_size=batch_size, shuffle=True)
     
-    model = Simple3DCNN(num_classes=num_classes).to(device)
+    model = 3DCNN(num_classes=num_classes).to(device)
     optimizer = torch.optim.Adam(model.parameters(), lr=lr)
     criterion = nn.CrossEntropyLoss().to(device)
     
