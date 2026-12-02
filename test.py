@@ -6,8 +6,8 @@ import torch
 
 def test(model, labels):
 
-    labels_file_name = "../uno_grad/fold_clean.csv"
-    data_directory = "/data/amciilab/dhiego/headache_dataset_2026/"
+    labels_file_name = ".csv"
+    data_directory = "/data/"
 
     labels_file = pd.read_csv(labels_file_name)
     test_ids = labels_file[labels_file['Split'].str.lower() == 'test']['ID'].tolist()
