@@ -1,3 +1,10 @@
+import torch.nn as nn
+import torch.nn.functional as F
+import matplotlib.pyplot as plt
+import nibabel as nib
+import numpy as np
+import torch
+
 class GradCAM3D:
     def __init__(self, model: nn.Module, target_layer: nn.Module):
         self.model = model
@@ -94,5 +101,7 @@ def save_cam_outputs(cam_3d, ref_nii_path, out_prefix, base_vol=None, alpha=0.35
         ax[k].axis('off')
 
     plt.tight_layout()
+    plt.savefig(out_prefix + '_overlay.png', dpi=300, bbox_inches='tight')
+    plt.close(fig)
     plt.savefig(out_prefix + '_overlay.png', dpi=300, bbox_inches='tight')
     plt.close(fig)
