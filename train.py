@@ -45,7 +45,7 @@ def train(
     torch.manual_seed(42)
     torch.cuda.manual_seed_all(42)
       
-    train_ids = labels_file[labels_file['Split'].str.lower() == 'train']['ID'].tolist()
+    train_ids = labels_file[labels_file['Split'] == 'train']['ID'].tolist()
     train_ids = [f'{x}.nii.gz' for x in train_ids]
     
     dataset = PairedMRIDataset(data_directory, labels, train_ids)
