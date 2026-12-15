@@ -2,6 +2,25 @@ from train import train
 from test import test
 from explain import explain
 
-model, labels = train(epochs = 1, batch_size = 1, lr = 1e-3, num_classes = 4)
-val_loader = test(model, labels)
-explain(model, val_loader)
+# PARAMETERS
+data_directory = "data/"
+labels_file_name = "../labels.csv"
+epochs = 10
+batch_size = 4
+lr = 1e-3
+num_classes = 2
+
+print("Training...")
+model, labels = train(
+                    data_directory, 
+                    labels_file_name, 
+                    epochs, 
+                    batch_size, 
+                    lr, 
+                    num_classes)
+
+print("Evaluating...")
+test_loader = test(model, labels)
+
+print("Generating saliency maps...
+explain(model, test_loader)
