@@ -4,7 +4,7 @@ from explain import explain
 
 # PARAMETERS
 data_directory = "data/"
-labels_file_name = "../labels.csv"
+labels_file_name = "metadata.csv"
 epochs = 10
 batch_size = 4
 lr = 1e-3
