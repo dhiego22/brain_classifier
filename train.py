@@ -13,14 +13,15 @@ from model import 3DCNN
 
 
 def train(
-    epochs = 2,
-    batch_size = 4,
-    lr = 1e-3,
-    num_classes = 4
+    labels_file_name,
+    data_directory,
+    epochs,
+    batch_size,
+    lr,
+    num_classes
 ):
 
-    labels_file_name = ".csv"
-    data_directory = "/data/"
+
 
     labels_file = pd.read_csv(labels_file_name)
     dic = labels_file.set_index('ID')['Class'].to_dict()
