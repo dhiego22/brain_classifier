@@ -22,5 +22,5 @@ model, labels = train(
 print("Evaluating...")
 test_loader = test(model, labels)
 
-print("Generating saliency maps...
+print("Generating saliency maps...")
 explain(model, test_loader)
