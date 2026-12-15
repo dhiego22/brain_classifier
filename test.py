@@ -4,13 +4,10 @@ from data_loaders import PairedMRIDataset
 from torch.utils.data import DataLoader
 import torch
 
-def test(model, labels):
-
-    labels_file_name = ".csv"
-    data_directory = "/data/"
+def test(data_directory, labels_file_name, model, labels):
 
     labels_file = pd.read_csv(labels_file_name)
-    test_ids = labels_file[labels_file['Split'].str.lower() == 'test']['ID'].tolist()
+    test_ids = labels_file[labels_file['Split'] == 'test']['ID'].tolist()
     test_ids = [f'{x}.nii.gz' for x in test_ids]
     
     dataset = PairedMRIDataset(data_directory, labels, test_ids)
