@@ -20,7 +20,11 @@ model, labels = train(
                     num_classes)
 
 print("Evaluating...")
-test_loader = test(model, labels)
+test_loader = test(
+                    data_directory, 
+                    labels_file_name, 
+                    model, 
+                    labels)
 
 print("Generating saliency maps...")
 explain(model, test_loader)
