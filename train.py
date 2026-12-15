@@ -27,6 +27,8 @@ def train(
     dic = labels_file.set_index('ID')['Class'].to_dict()
     labels = collections.OrderedDict(sorted(dic.items()))
     labels = {f"{k}.nii.gz": v for k, v in labels.items()}
+
+    # Adapt labels 
     for k, v in labels.items():
         if   v == 'HC':
             labels[k] = 0
