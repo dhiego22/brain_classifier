@@ -36,3 +36,5 @@ Step 2: Run
  ```
  python main.py
  ```
+
+ Step 3: Use the Jupyter Notebook to perform segmentation and use the brain atlas to incorporate the brain regions in the saliency map.
