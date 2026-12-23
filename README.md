@@ -21,4 +21,18 @@ Brain Classifier can be used for:
 The framework expects any 3D brain datasets:
 
 ## Instructions
-Specify the parameters in the main.py file and run "python main.py"
+Step 1: Specify the parameters in the main.py file.
+
+- data_directory: Directory path where the input data is stored.
+- labels_file_name: Filename containing the corresponding class labels for each data sample.
+- epochs: Total number of epochs used during model training.
+- batch_size: Number of samples processed per training batch.
+- lr: Learning rate controlling the magnitude of model parameter updates (e.g., 0.001, 0.01, 0.1).
+- num_classes: Number of distinct target classes in the classification task.
+- class_names: List of class names corresponding to the target categories.
+- gradcam_dir: Output directory for storing generated Grad-CAM saliency maps.
+
+Step 2: Run 
+ ```
+ python main.py
+ ```
