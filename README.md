@@ -1,6 +1,8 @@
 # Brain Classifier
 ## Brain Classifier is a multiclass classification model built on a three-dimensional convolutional neural network (3D CNN) comprising three deep convolutional blocks. Spatial regularization is applied through 3D dropout after each block, while the training objective combines a standard classification loss with two additional regularization terms.
 
+Link to the published manuscript -> https://www.sciencedirect.com/science/article/pii/S2666956026001248
+
 ## Features
 - 3D CNN architecture
 - Spatial regularization
