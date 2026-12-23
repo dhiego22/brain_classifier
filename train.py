@@ -9,37 +9,30 @@ import numpy as np
 import random
 
 from data_loaders import PairedMRIDataset
-from model import 3DCNN
+from model import CNN3D
 
 
 def train(
-    labels_file_name,
-    data_directory,
-    epochs,
-    batch_size,
-    lr,
-    num_classes
+    data_directory = "data/",
+    labels_file_name = "labels.csv",
+    epochs = 10,
+    batch_size = 4,
+    lr = 1e-3,
+    num_classes = 3
 ):
-
-
 
     labels_file = pd.read_csv(labels_file_name)
     dic = labels_file.set_index('ID')['Class'].to_dict()
     labels = collections.OrderedDict(sorted(dic.items()))
-    labels = {f"{k}.nii.gz": v for k, v in labels.items()}
-
-    # Adapt labels 
+    labels = {f"{k}": v for k, v in labels.items()}
     for k, v in labels.items():
-        if   v == 'HC':
+        if   v == '0':
             labels[k] = 0
-        elif v == 'PPTH':
+        elif v == '1':
             labels[k] = 1  
-        elif v == 'APTH':
-            labels[k] = 2
-        elif v == 'Migraine':
-            labels[k] = 3
-    
-   
+        elif v == '2':
+            labels[k] = 2 
+
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     
     random.seed(42)
@@ -47,18 +40,20 @@ def train(
     torch.manual_seed(42)
     torch.cuda.manual_seed_all(42)
       
-    train_ids = labels_file[labels_file['Split'] == 'train']['ID'].tolist()
-    train_ids = [f'{x}.nii.gz' for x in train_ids]
+    train_ids = labels_file[labels_file['Set'] == 'Train']['ID'].tolist()
+    train_ids = [f'{x}' for x in train_ids]
     
     dataset = PairedMRIDataset(data_directory, labels, train_ids)
     loader = DataLoader(dataset, batch_size=batch_size, shuffle=True)
     
-    model = 3DCNN(num_classes=num_classes).to(device)
+    model = CNN3D(num_classes=num_classes).to(device)
     optimizer = torch.optim.Adam(model.parameters(), lr=lr)
     criterion = nn.CrossEntropyLoss().to(device)
-    
-    lambda_cons = 0.5#0.10
-    lambda_bg = 0.5#0.05
+
+    # These parameters can be adjusted
+    # Incresing them, makes the model rely more on brain regions
+    lambda_cons = 0.5
+    lambda_bg = 0.5
     
     for epoch in range(epochs):
     
