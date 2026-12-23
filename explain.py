@@ -2,21 +2,17 @@ import os
 from gradcam import GradCAM3D, save_cam_outputs
 import torch
 
-def explain(model, val_loader):
-    os.makedirs('gradcam', exist_ok=True)
-    dir_out = "gradcam"
-    for filename in os.listdir(dir_out):
-        filepath = os.path.join(dir_out, filename)
+def explain(directory, model, val_loader, class_names, gradcam_dir):
+    
+    os.makedirs(gradcam_dir, exist_ok=True)
+    for filename in os.listdir(gradcam_dir):
+        filepath = os.path.join(gradcam_dir, filename)
         if os.path.isfile(filepath):
             os.remove(filepath)
     
     # Target the last conv block before pooling to retain more spatial detail
     cam_extractor = GradCAM3D(model, target_layer=model.conv3)
     
-    class_names = ['HC', 'PPTH', 'APTH', 'Migraine']
-
-    directory = "/data/"
-
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     
     model.eval()
@@ -32,7 +28,7 @@ def explain(model, val_loader):
         f3 = name[0] if isinstance(name, (list, tuple)) else str(name)
         case_id = os.path.splitext(os.path.basename(f3))[0]
     
-        out_prefix = os.path.join('gradcam', f'{case_id}_pred-{pred_cls}_{pred_prob:.3f}')
+        out_prefix = os.path.join(gradcam_dir, f'{case_id}_pred-{pred_cls}_{pred_prob:.3f}')
     
         # Use the 3T NIfTI for affine/header to save the CAM volume aligned to the brain
         ref_nii_path = os.path.join(directory, f3)
