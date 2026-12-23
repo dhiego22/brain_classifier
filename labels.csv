@@ -1,0 +1,10 @@
+﻿ID,Class,Set
+sample1.nii.gz,0,Train
+sample2.nii.gz,0,Train
+sample3.nii.gz,1,Train
+sample4.nii.gz,1,Train
+sample5.nii.gz,2,Train
+sample6.nii.gz,2,Train
+sample7.nii.gz,0,Test
+sample8.nii.gz,1,Test
+sample9.nii.gz,2,Test
