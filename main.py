@@ -8,7 +8,9 @@ labels_file_name = "metadata.csv"
 epochs = 10
 batch_size = 4
 lr = 1e-3
-num_classes = 2
+num_classes = 3
+class_names=['class_1', 'class_2', 'class_3']
+gradcam_dir = 'gradcam'
 
 print("Training...")
 model, labels = train(
@@ -24,7 +26,9 @@ test_loader = test(
                     data_directory, 
                     labels_file_name, 
                     model, 
-                    labels)
+                    labels,
+                    num_classes,
+                    class_names)
 
 print("Generating saliency maps...")
-explain(model, test_loader)
+explain(data_directory, model, test_loader, class_names, gradcam_dir)
