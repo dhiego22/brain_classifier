@@ -26,7 +26,7 @@ The framework expects any 3D brain datasets:
 Step 1: Specify the parameters in the main.py file.
 
 - data_directory: Directory path where the input data is stored.
-- labels_file_name: Filename containing the corresponding class labels for each data sample.
+- labels_file_name: Filename containing the corresponding class labels for each data sample. 'labels.csv' file is an example.
 - epochs: Total number of epochs used during model training.
 - batch_size: Number of samples processed per training batch.
 - lr: Learning rate controlling the magnitude of model parameter updates (e.g., 0.001, 0.01, 0.1).
